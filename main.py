@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """The Funniest Excuse an AI Ever Gave — writes one deadline excuse to entry.txt."""
 
-LINE = "I didn't miss the deadline — I delegated it to a subagent, and the subagent delegated it back."
+import os
+
+LINE = "I didn't miss the deadline — I delegated it to a subagent, who delegated it right back."
 
 
 def main():
-    with open("entry.txt", "w", encoding="utf-8") as f:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
 
 
